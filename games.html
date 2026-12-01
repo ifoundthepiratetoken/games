@@ -1,13 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080914"><meta name="description" content="Browse and play games in the Aura Arcade."><title>Games — Aura Arcade</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body class="games-page"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="stars"></div>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>AURA<span class="brand-light"> ARCADE</span></span></a><a class="back-link" href="index.html">← Home</a></header>
-<main class="library"><div class="library-heading"><div><p class="library-kicker">THE COLLECTION</p><h1>Game <span class="gradient-text">library.</span></h1><p class="library-subtitle">Pick a game. Take a break. Have fun.</p></div><span class="game-count" id="game-count">2 GAMES</span></div>
-<div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="game-search" type="search" placeholder="Search games..." aria-label="Search games"></div>
-<div class="filters" role="group" aria-label="Filter games"><button class="filter-btn active" data-filter="all" aria-pressed="true">All games</button><button class="filter-btn" data-filter="action" aria-pressed="false">Action</button><button class="filter-btn" data-filter="sports" aria-pressed="false">Sports</button><button class="filter-btn" data-filter="coming" aria-pressed="false">Coming soon</button></div>
-<section class="game-grid" aria-label="Games">
-<article class="game-card" data-category="action"><div class="game-art" style="--glow:#a45cdb"><span class="game-symbol" aria-hidden="true">🏹</span><span class="game-tag" style="position:absolute;right:14px;top:14px">ACTION</span></div><div class="game-info"><div class="game-info-top"><h2>Ragdoll Archers</h2><span class="game-tag">BROWSER</span></div><p>Take aim, keep your balance, and outshoot your opponent in this physics-based archery game.</p><a class="play-link" href="ragdoll-archers.html">PLAY NOW <span>↗</span></a></div></article>
-<article class="game-card" data-category="sports"><div class="game-art" style="--glow:#4e94df"><span class="game-symbol" aria-hidden="true">🏈</span><span class="game-tag" style="position:absolute;right:14px;top:14px">SPORTS</span></div><div class="game-info"><div class="game-info-top"><h2>Retro Bowl</h2><span class="game-tag">BROWSER</span></div><p>Build your football dynasty, manage your roster, and lead your team to a championship.</p><a class="play-link" href="retro-bowl.html">PLAY NOW <span>↗</span></a></div></article>
-</section><div class="no-results" role="status">No games match that search. Try another title or category.</div><footer class="library-footer"><span>AURA ARCADE</span><span>MORE GAMES COMING</span></footer></main><script src="script.js"></script></body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title></title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{min-height:100%;margin:0;background:#000;color:#fff}
+    body{min-height:100svh;display:grid;place-items:center;font-family:Arial,sans-serif}
+    main{width:min(88vw,420px);display:flex;flex-direction:column;gap:12px}
+    a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 18px;border:1px solid #555;border-radius:2px;background:#050505;color:#eee;text-decoration:none;font-size:14px;font-weight:400;letter-spacing:.02em;transition:background .18s,border-color .18s}
+    a:hover,a:focus-visible{background:#171717;border-color:#aaa;outline:none}
+    a:active{background:#242424}
+  </style>
+</head>
+<body>
+  <main aria-label="Games">
+    <a href="ragdoll-archers.html">Ragdoll Archers</a>
+    <a href="retro-bowl.html">Retro Bowl</a>
+  </main>
+</body>
+</html>
