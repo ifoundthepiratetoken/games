@@ -46,3 +46,9 @@ body[data-theme="default"] .ground-scene{display:none}
 @keyframes scene-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(max-height:520px){.ground-scene{height:29vh;min-height:110px}.scene-object{max-height:160px}}
 @media(prefers-reduced-motion:reduce){.scene-object{animation:none}}
+
+/* Pixel-art finish for the home theme scenes */
+.scene-object{image-rendering:pixelated;shape-rendering:crispEdges;filter:drop-shadow(4px 4px 0 color-mix(in srgb,var(--accent) 22%,transparent));}
+.scene-object g{stroke-linecap:square!important;stroke-linejoin:miter!important;}
+.scene-object path,.scene-object circle,.scene-object ellipse{vector-effect:non-scaling-stroke;}
+.ground-line{height:3px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--accent) 12px 20px,transparent 20px 32px);opacity:.42;}
