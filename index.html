@@ -5,26 +5,16 @@
 <meta name="theme-color" content="#000000"><title></title>
 <link rel="stylesheet" href="theme.css">
 <style>
-*{box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#000}body{display:grid;place-items:center}
+*{box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:var(--page-bg)}body{display:grid;place-items:center}
 main{position:relative;width:100vw;height:100svh;display:grid;place-items:center}
-.atom{position:relative;width:min(88vw,88svh,760px);aspect-ratio:1;perspective:1000px;filter:drop-shadow(0 24px 35px #fff2);animation:breathe 6s ease-in-out infinite}
-.orbit{position:absolute;inset:12%;border:2px solid #d9d9d9;border-radius:50%;box-shadow:0 0 12px #fff3,inset 0 0 18px #fff2;transform-style:preserve-3d}
-.orbit:after{content:"";position:absolute;left:50%;top:-11px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 12%,#d7d7d7 35%,#555 72%,#111 100%);box-shadow:0 0 15px #fff9,0 0 35px #fff5}
-.orbit.a{transform:rotateX(68deg) rotateZ(0deg);animation:orbit-a 9s linear infinite}
-.orbit.b{transform:rotateX(68deg) rotateY(62deg);animation:orbit-b 12s linear infinite}
-.orbit.c{transform:rotateX(68deg) rotateY(-62deg);animation:orbit-c 15s linear infinite}
-.nucleus{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 28% 23%,#fff 0 8%,#eee 18%,#aaa 43%,#555 68%,#111 100%);box-shadow:inset -12px -15px 22px #000a,inset 5px 5px 13px #fff,0 0 24px #fff9,0 0 70px #fff5;animation:pulse 3s ease-in-out infinite}
-.play{position:absolute;bottom:max(8vh,34px);left:50%;transform:translateX(-50%);display:grid;place-items:center;min-width:112px;height:46px;padding:0 28px;border:1px solid #888;border-radius:2px;background:#050505;color:#fff;text-decoration:none;font:500 12px Arial;letter-spacing:.24em;transition:.25s}
-.play:hover,.play:focus-visible{background:#222;border-color:#fff;box-shadow:0 0 25px #fff4;outline:none}
-body[data-theme="bansai"] .orbit{border-color:#e7a9c4;box-shadow:0 0 14px #e77ba833,inset 0 0 18px #e77ba822}
-body[data-theme="bansai"] .nucleus{background:radial-gradient(circle at 28% 23%,#fff 0 8%,#ffd8e8 25%,#e77ba8 60%,#8e3d61 100%)}
-body[data-theme="ocean"] .orbit{border-color:#78c9e9;box-shadow:0 0 14px #258fca33,inset 0 0 18px #258fca22}
-body[data-theme="ocean"] .nucleus{background:radial-gradient(circle at 28% 23%,#fff 0 8%,#c5f0ff 25%,#49b2df 60%,#145779 100%)}
-@keyframes orbit-a{to{transform:rotateX(68deg) rotateZ(360deg)}}@keyframes orbit-b{to{transform:rotateX(68deg) rotateY(62deg) rotateZ(360deg)}}@keyframes orbit-c{to{transform:rotateX(68deg) rotateY(-62deg) rotateZ(360deg)}}
-@keyframes pulse{0%,100%{scale:.96}50%{scale:1.06}}@keyframes breathe{0%,100%{scale:.96}50%{scale:1.015}}
+.atom{position:relative;width:min(68vw,68svh,440px);aspect-ratio:1;display:grid;place-items:center;animation:breathe 7s ease-in-out infinite}
+.orbit{position:absolute;width:100%;height:38%;border:1px solid var(--accent);border-radius:50%;opacity:.72}
+.orbit.a{transform:rotate(0deg);animation:spin 18s linear infinite}
+.orbit.b{transform:rotate(60deg);animation:spin 24s linear infinite reverse}
+.nucleus{width:15%;aspect-ratio:1;border-radius:50%;background:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 45%,transparent)}
+.play{position:absolute;bottom:max(8vh,34px);left:50%;transform:translateX(-50%);display:grid;place-items:center;min-width:112px;height:46px;padding:0 28px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--text);text-decoration:none;font:500 12px Arial;letter-spacing:.24em;transition:.25s}
+.play:hover,.play:focus-visible{border-color:var(--accent);box-shadow:0 0 20px color-mix(in srgb,var(--accent) 35%,transparent);outline:none}
+@keyframes spin{to{rotate:360deg}}@keyframes breathe{0%,100%{scale:.97}50%{scale:1.02}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-<script src="theme.js" defer></script>
-</head>
-<body><main class="theme-content"><div class="atom" aria-hidden="true"><div class="orbit a"></div><div class="orbit b"></div><div class="orbit c"></div><div class="nucleus"></div></div><a class="play" href="games.html">PLAY</a></main></body>
-</html>
+</style><script src="theme.js" defer></script>
+</head><body><main class="theme-content"><div class="atom" aria-hidden="true"><div class="orbit a"></div><div class="orbit b"></div><div class="nucleus"></div></div><a class="play" href="games.html">PLAY</a></main></body></html>
