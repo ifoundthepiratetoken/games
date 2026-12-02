@@ -9,10 +9,24 @@
     check();
   });
 
+  async function waitForClerkUI() {
+    const started = Date.now();
+    while (!window.__internal_ClerkUICtor) {
+      if (Date.now() - started > 12000) {
+        throw new Error("Clerk's sign-up/sign-in UI bundle did not load. Safari may be blocking the Clerk UI script.");
+      }
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    return window.__internal_ClerkUICtor;
+  }
+
   async function start() {
+    const authRootAtStart = document.getElementById("account-auth-root");
+    if (authRootAtStart) authRootAtStart.textContent = "Loading account...";
     try {
       const Clerk = await waitForClerk();
-      await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+      const ClerkUI = await waitForClerkUI();
+      await Clerk.load({ ui: { ClerkUI } });
 
       const accountLinks = document.querySelectorAll(".account-link, .account-home");
       const userButtons = document.querySelectorAll(".account-user-button");
@@ -112,7 +126,17 @@
     } catch (error) {
       console.error("Account system error:", error);
       const authRoot = document.getElementById("account-auth-root");
-      if (authRoot) authRoot.textContent = "Account system couldn't load. Please refresh and try again.";
+      if (authRoot) {
+        const message = error?.message || "Unknown loading error.";
+        authRoot.textContent = "Account form couldn't load: " + message + " Try refreshing the page. If it keeps happening, check Safari content blockers for this site.";
+        authRoot.style.display = "block";
+        authRoot.style.minHeight = "100px";
+        authRoot.style.alignItems = "center";
+        authRoot.style.padding = "16px";
+        authRoot.style.color = "var(--muted)";
+        authRoot.style.fontSize = "13px";
+        authRoot.style.lineHeight = "1.5";
+      }
     }
   }
 
