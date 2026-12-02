@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Account</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box}
+body{min-height:100svh;padding:22px;display:grid;place-items:center}
+main{width:min(100%,460px);padding:25px;border:1px solid var(--line);background:var(--surface);border-radius:4px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+h1{font-size:22px;font-weight:500;margin:0}
+a{color:var(--muted);text-decoration:none;font-size:12px}a:hover{color:var(--text)}
+#account-auth-root{display:flex;justify-content:center;min-height:280px}
+#account-profile[hidden],#account-auth-root[hidden]{display:none}
+#account-profile{display:grid;gap:16px}
+#account-status{color:var(--muted);font-size:13px}
+label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+input{width:100%;margin-top:8px;padding:13px;border:1px solid var(--line);background:var(--page-bg);color:var(--text);font:14px Arial;border-radius:3px}
+button{min-height:42px;padding:0 16px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:12px Arial;cursor:pointer}
+button:hover{border-color:var(--accent)}
+#display-name-status{min-height:18px;color:var(--muted);font-size:12px}
+.back{display:inline-block;margin-top:22px}
+</style>
+<script src="theme.js" defer></script>
+<script defer crossorigin="anonymous" src="https://one-wombat-2465.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js" type="text/javascript"></script>
+<script defer crossorigin="anonymous" data-clerk-publishable-key="pk_test_b25lLXdvbWJhdC0yNDY1LmNsZXJrLmFjY291bnRzLmRldiQ" src="https://one-wombat-2465.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js" type="text/javascript"></script>
+<script defer src="account.js"></script>
+</head>
+<body>
+<main class="theme-content">
+  <div class="top"><h1>Account</h1><a href="games.html">← Back to games</a></div>
+  <div id="account-auth-root"></div>
+  <section id="account-profile" hidden>
+    <div id="account-status">Signed in</div>
+    <form id="display-name-form">
+      <label for="display-name">Display name</label>
+      <input id="display-name" name="displayName" maxlength="32" autocomplete="nickname" placeholder="Choose a display name" required>
+      <button type="submit">Save display name</button>
+      <div id="display-name-status" role="status"></div>
+    </form>
+    <p style="font-size:12px;color:var(--muted);margin:0">Your username is your login name. Your display name is what you can use publicly on the site.</p>
+  </section>
+  <a class="back" href="settings.html">← Settings</a>
+</main>
+</body>
+</html>
