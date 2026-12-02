@@ -1,22 +1,33 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Settings</title><link rel="stylesheet" href="theme.css"><script src="theme.js" defer></script>
 <style>
-*{box-sizing:border-box}body{min-height:100svh;padding:24px;display:grid;place-items:center}
-main{width:min(100%,520px);padding:28px;border:1px solid var(--line);background:var(--surface);border-radius:4px}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
-h1{font-size:25px;font-weight:500;margin:0}a{color:var(--muted);text-decoration:none;font-size:13px}a:hover{color:var(--text)}
-h2{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-button{min-height:112px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;cursor:pointer;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:.2s}
+*{box-sizing:border-box}body{min-height:100svh;padding:22px;display:grid;place-items:center}
+main{width:min(100%,620px);padding:25px;border:1px solid var(--line);background:var(--surface);border-radius:4px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}h1{font-size:24px;font-weight:500;margin:0}a{color:var(--muted);text-decoration:none;font-size:13px}a:hover{color:var(--text)}
+h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+button{min-height:82px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;cursor:pointer;border-radius:3px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:10px;transition:.2s}
 button:hover,button.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.swatch{width:36px;height:36px;border-radius:50%;border:1px solid #888}
-.default .swatch{background:linear-gradient(135deg,#050505 50%,#fff 50%)}
-.bansai .swatch{background:linear-gradient(135deg,#f7b6d0,#e77ba8)}
-.ocean .swatch{background:linear-gradient(135deg,#aee8ff,#258fca)}
-button span:last-child{font-size:13px}
-@media(max-width:420px){main{padding:22px 16px}.choices{gap:7px}button{min-height:100px}}
-</style></head><body><main class="theme-content"><div class="top"><h1>Settings</h1><a href="games.html">← Back to games</a></div><h2>Theme</h2><div class="choices">
-<button class="default" type="button" data-theme-choice="default" aria-pressed="false"><span class="swatch"></span><span>Default</span></button>
-<button class="bansai" type="button" data-theme-choice="bansai" aria-pressed="false"><span class="swatch"></span><span>Bansai</span></button>
-<button class="ocean" type="button" data-theme-choice="ocean" aria-pressed="false"><span class="swatch"></span><span>Ocean</span></button>
+.swatch{flex:0 0 27px;width:27px;height:27px;border-radius:50%;border:1px solid #888;background:var(--swatch)}
+button span:last-child{font-size:12px}
+@media(max-width:390px){main{padding:19px 13px}.choices{gap:6px}button{min-height:72px;padding:7px;gap:7px}.swatch{width:23px;height:23px;flex-basis:23px}button span:last-child{font-size:11px}}
+</style></head><body><main class="theme-content"><div class="top"><h1>Settings</h1><a href="games.html">← Back to games</a></div><h2>Choose a theme</h2><div class="choices">
+<button type="button" data-theme-choice="default" style="--swatch:linear-gradient(135deg,#111 50%,#fff 50%)" aria-pressed="false"><span class="swatch"></span><span>Default</span></button>
+<button type="button" data-theme-choice="toxic" style="--swatch:linear-gradient(135deg,#c6ff00,#16a34a)" aria-pressed="false"><span class="swatch"></span><span>Toxic</span></button>
+<button type="button" data-theme-choice="bansai" style="--swatch:linear-gradient(135deg,#ffd0e2,#e77ba8)" aria-pressed="false"><span class="swatch"></span><span>Bansai</span></button>
+<button type="button" data-theme-choice="ocean" style="--swatch:linear-gradient(135deg,#bceeff,#258fca)" aria-pressed="false"><span class="swatch"></span><span>Ocean</span></button>
+<button type="button" data-theme-choice="sunset" style="--swatch:linear-gradient(135deg,#ffcf70,#f05b79)" aria-pressed="false"><span class="swatch"></span><span>Sunset</span></button>
+<button type="button" data-theme-choice="midnight" style="--swatch:linear-gradient(135deg,#10152f,#5964bd)" aria-pressed="false"><span class="swatch"></span><span>Midnight</span></button>
+<button type="button" data-theme-choice="neon" style="--swatch:linear-gradient(135deg,#00f5d4,#b517ff)" aria-pressed="false"><span class="swatch"></span><span>Neon</span></button>
+<button type="button" data-theme-choice="lava" style="--swatch:linear-gradient(135deg,#ffb000,#c21e1e)" aria-pressed="false"><span class="swatch"></span><span>Lava</span></button>
+<button type="button" data-theme-choice="forest" style="--swatch:linear-gradient(135deg,#a3d977,#236b45)" aria-pressed="false"><span class="swatch"></span><span>Forest</span></button>
+<button type="button" data-theme-choice="arctic" style="--swatch:linear-gradient(135deg,#e7fbff,#79cce8)" aria-pressed="false"><span class="swatch"></span><span>Arctic</span></button>
+<button type="button" data-theme-choice="lavender" style="--swatch:linear-gradient(135deg,#e5c9ff,#9270d8)" aria-pressed="false"><span class="swatch"></span><span>Lavender</span></button>
+<button type="button" data-theme-choice="crimson" style="--swatch:linear-gradient(135deg,#ff8b8b,#9d102d)" aria-pressed="false"><span class="swatch"></span><span>Crimson</span></button>
+<button type="button" data-theme-choice="gold" style="--swatch:linear-gradient(135deg,#fff0a6,#b88920)" aria-pressed="false"><span class="swatch"></span><span>Gold</span></button>
+<button type="button" data-theme-choice="rose" style="--swatch:linear-gradient(135deg,#ffd6dc,#d65d83)" aria-pressed="false"><span class="swatch"></span><span>Rose</span></button>
+<button type="button" data-theme-choice="cyber" style="--swatch:linear-gradient(135deg,#00e5ff,#1736a5)" aria-pressed="false"><span class="swatch"></span><span>Cyber</span></button>
+<button type="button" data-theme-choice="slime" style="--swatch:linear-gradient(135deg,#d7ff66,#77b82a)" aria-pressed="false"><span class="swatch"></span><span>Slime</span></button>
+<button type="button" data-theme-choice="candy" style="--swatch:linear-gradient(135deg,#ffb7ed,#85d7ff)" aria-pressed="false"><span class="swatch"></span><span>Candy</span></button>
+<button type="button" data-theme-choice="mono" style="--swatch:linear-gradient(135deg,#444,#ddd)" aria-pressed="false"><span class="swatch"></span><span>Mono</span></button>
 </div></main></body></html>
