@@ -23,7 +23,39 @@
       const nameInput = document.getElementById("display-name");
       const nameStatus = document.getElementById("display-name-status");
       let mountedUserButtons = new WeakSet();
-      let mountedSignIn = false;
+      let mountedAuthMode = null;
+      const accountPath = window.location.pathname;
+      const signInUrl = accountPath + "#/sign-in";
+      const signUpUrl = accountPath + "#/sign-up";
+
+      function mountAuthForCurrentRoute() {
+        if (!authRoot || Clerk.user) return;
+        const wantsSignUp = window.location.hash.startsWith("#/sign-up");
+        const mode = wantsSignUp ? "sign-up" : "sign-in";
+        if (mountedAuthMode === mode) return;
+        if (mountedAuthMode === "sign-up") Clerk.unmountSignUp(authRoot);
+        if (mountedAuthMode === "sign-in") Clerk.unmountSignIn(authRoot);
+        authRoot.replaceChildren();
+        const redirectUrl = new URL("games.html", window.location.href).href;
+        if (wantsSignUp) {
+          Clerk.mountSignUp(authRoot, {
+            routing: "hash",
+            signInUrl,
+            signInFallbackRedirectUrl: signInUrl,
+            fallbackRedirectUrl: redirectUrl,
+            forceRedirectUrl: redirectUrl
+          });
+        } else {
+          Clerk.mountSignIn(authRoot, {
+            routing: "hash",
+            signUpUrl,
+            signUpFallbackRedirectUrl: signUpUrl,
+            fallbackRedirectUrl: redirectUrl,
+            forceRedirectUrl: redirectUrl
+          });
+        }
+        mountedAuthMode = mode;
+      }
 
       function showUser(user) {
         accountLinks.forEach(el => el.style.display = user ? "none" : "");
@@ -48,14 +80,12 @@
         } else {
           if (profile) profile.hidden = true;
           authRoot.hidden = false;
-          if (!mountedSignIn) {
-            Clerk.mountSignIn(authRoot);
-            mountedSignIn = true;
-          }
+          mountAuthForCurrentRoute();
         }
       }
 
       Clerk.addListener(({ user }) => showUser(user));
+      window.addEventListener("hashchange", mountAuthForCurrentRoute);
       showUser(Clerk.user);
 
       if (nameForm) {
