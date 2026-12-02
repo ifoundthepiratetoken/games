@@ -36,3 +36,13 @@ body[data-theme="ocean"] .wind{display:block}
 @keyframes wave-drift{to{transform:translateX(5%) translateY(-12px)}}@keyframes wave-line{to{transform:translateX(5%) rotate(2deg)}}@keyframes wind-drift{to{background-position:260px -100px}}
 .theme-content{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.theme-atmosphere *{animation:none!important}}
+
+/* Theme-specific home-screen ground illustrations */
+.ground-scene{position:absolute;left:0;right:0;bottom:0;height:34vh;min-height:170px;max-height:280px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;overflow:hidden;z-index:0}
+.ground-line{position:absolute;left:-5%;right:-5%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.45}
+.scene-object{display:none;width:min(74vw,390px);height:100%;max-height:250px;overflow:visible;filter:drop-shadow(0 5px 14px color-mix(in srgb,var(--accent) 18%,transparent));animation:scene-rise 1s cubic-bezier(.2,.8,.2,1) both}
+body[data-theme="toxic"] .toxic-plant,body[data-theme="bansai"] .bansai-tree,body[data-theme="ocean"] .ocean-boat,body[data-theme="sunset"] .sunset-sun,body[data-theme="midnight"] .midnight-moon,body[data-theme="neon"] .neon-arcade,body[data-theme="lava"] .lava-volcano,body[data-theme="forest"] .forest-pine,body[data-theme="arctic"] .arctic-igloo,body[data-theme="lavender"] .lavender-flower,body[data-theme="crimson"] .crimson-sword,body[data-theme="gold"] .gold-castle,body[data-theme="rose"] .rose-heart,body[data-theme="cyber"] .cyber-city,body[data-theme="slime"] .slime-blob,body[data-theme="candy"] .candy-lollipop,body[data-theme="mono"] .mono-mountain{display:block}
+body[data-theme="default"] .ground-scene{display:none}
+@keyframes scene-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:520px){.ground-scene{height:29vh;min-height:110px}.scene-object{max-height:160px}}
+@media(prefers-reduced-motion:reduce){.scene-object{animation:none}}
