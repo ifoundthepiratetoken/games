@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Settings</title><link rel="stylesheet" href="theme.css"><script src="theme.js" defer></script>
+<style>
+*{box-sizing:border-box}body{min-height:100svh;padding:24px;display:grid;place-items:center}
+main{width:min(100%,520px);padding:28px;border:1px solid var(--line);background:var(--surface);border-radius:4px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+h1{font-size:25px;font-weight:500;margin:0}a{color:var(--muted);text-decoration:none;font-size:13px}a:hover{color:var(--text)}
+h2{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{min-height:112px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;cursor:pointer;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:.2s}
+button:hover,button.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.swatch{width:36px;height:36px;border-radius:50%;border:1px solid #888}
+.default .swatch{background:linear-gradient(135deg,#050505 50%,#fff 50%)}
+.bansai .swatch{background:linear-gradient(135deg,#f7b6d0,#e77ba8)}
+.ocean .swatch{background:linear-gradient(135deg,#aee8ff,#258fca)}
+button span:last-child{font-size:13px}
+@media(max-width:420px){main{padding:22px 16px}.choices{gap:7px}button{min-height:100px}}
+</style></head><body><main class="theme-content"><div class="top"><h1>Settings</h1><a href="games.html">← Back to games</a></div><h2>Theme</h2><div class="choices">
+<button class="default" type="button" data-theme-choice="default" aria-pressed="false"><span class="swatch"></span><span>Default</span></button>
+<button class="bansai" type="button" data-theme-choice="bansai" aria-pressed="false"><span class="swatch"></span><span>Bansai</span></button>
+<button class="ocean" type="button" data-theme-choice="ocean" aria-pressed="false"><span class="swatch"></span><span>Ocean</span></button>
+</div></main></body></html>
