@@ -1,25 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <title></title>
-  <style>
-    *{box-sizing:border-box}
-    html,body{min-height:100%;margin:0;background:#000;color:#fff}
-    body{min-height:100svh;display:grid;place-items:center;font-family:Arial,sans-serif}
-    main{width:min(88vw,420px);display:flex;flex-direction:column;gap:12px}
-    a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 18px;border:1px solid #555;border-radius:2px;background:#050505;color:#eee;text-decoration:none;font-size:14px;font-weight:400;letter-spacing:.02em;transition:background .18s,border-color .18s}
-    a:hover,a:focus-visible{background:#171717;border-color:#aaa;outline:none}
-    a:active{background:#242424}
-  </style>
-</head>
-<body>
-  <main aria-label="Games">
-    <a href="ragdoll-archers.html">Ragdoll Archers</a>
-    <a href="retro-bowl.html">Retro Bowl</a>
-    <a href="retro-bowl-college.html">Retro Bowl College</a>
-  </main>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#000000"><title></title>
+<link rel="stylesheet" href="theme.css"><script src="theme.js" defer></script>
+<style>
+*{box-sizing:border-box}body{min-height:100svh;display:grid;place-items:center}
+header{position:absolute;top:0;right:0;padding:22px;z-index:2}
+.settings{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:3px;text-decoration:none;font-size:20px;transition:.2s}
+.settings:hover{border-color:var(--accent);transform:rotate(25deg)}
+main{width:min(88vw,420px);display:flex;flex-direction:column;gap:12px;padding:70px 0 24px}
+.game-link{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 18px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--text);text-decoration:none;font-size:14px;transition:background .18s,border-color .18s}
+.game-link:hover,.game-link:focus-visible{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent);outline:none}
+</style></head><body><header class="theme-content"><a class="settings" href="settings.html" aria-label="Settings" title="Settings">⚙</a></header>
+<main class="theme-content" aria-label="Games"><a class="game-link" href="ragdoll-archers.html">Ragdoll Archers</a><a class="game-link" href="retro-bowl.html">Retro Bowl</a><a class="game-link" href="retro-bowl-college.html">Retro Bowl College</a></main></body></html>
