@@ -1,6 +1,6 @@
 (() => {
   const key = "games-site-theme";
-  const allowed = ["default","toxic","bansai","ocean","sunset","midnight","neon","lava","forest","arctic","lavender","crimson","gold","rose","cyber","slime","candy","mono"];
+  const allowed = ["default","toxic","bansai","ocean","sunset","midnight","neon","lava","forest","arctic","lavender","crimson","gold","rose","cyber","slime","candy","mono","galaxy","desert","aurora","retro","matrix","espresso","peach","royal","storm","mint"];
   const getTheme = () => { try { const saved=localStorage.getItem(key); return allowed.includes(saved)?saved:"default"; } catch (_) { return "default"; } };
   const applyTheme = theme => {
     const safe=allowed.includes(theme)?theme:"default";
