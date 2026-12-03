@@ -23,6 +23,37 @@
  {id:"stormwatch",name:"Stormwatch Point",a:"#91b8d1",b:"#425b83",c:"#f6d59c",d:"#536e87",e:"#273c59",kind:"lighthouse"},
  {id:"jellycity",name:"Jellybean Junction",a:"#ffb6d7",b:"#b5a3ed",c:"#fff3a8",d:"#a96db8",e:"#5b477d",kind:"candy"}
  ];
+
+ const legacyWorlds=[
+ {id:"toxic",name:"Toxic",a:"#a8ff32",b:"#263d1c",c:"#e6ffd5",d:"#4b8e31",e:"#071006",kind:"treehouse"},
+ {id:"bansai",name:"Bansai",a:"#e77ba8",b:"#f8c5da",c:"#fff0f6",d:"#e7a9c4",e:"#54283d",kind:"pagoda"},
+ {id:"ocean",name:"Ocean",a:"#258fca",b:"#a7dff5",c:"#eaf8ff",d:"#8ac9e8",e:"#123c58",kind:"lighthouse"},
+ {id:"sunset",name:"Sunset",a:"#ff9b55",b:"#8d4b62",c:"#fff0d9",d:"#b95d67",e:"#24101c",kind:"volcano"},
+ {id:"midnight",name:"Midnight",a:"#8995ff",b:"#252b63",c:"#e8ebff",d:"#414d8d",e:"#080b20",kind:"observatory"},
+ {id:"neon",name:"Neon",a:"#00f5d4",b:"#44216b",c:"#f5eaff",d:"#8a32c9",e:"#090713",kind:"arcade"},
+ {id:"lava",name:"Lava",a:"#ff6a1a",b:"#702b1b",c:"#fff0df",d:"#a83d1c",e:"#1c0805",kind:"volcano"},
+ {id:"forest",name:"Forest",a:"#8fd66b",b:"#3e8060",c:"#e6f5e8",d:"#467452",e:"#09170f",kind:"treehouse"},
+ {id:"arctic",name:"Arctic",a:"#4cbde5",b:"#c5efff",c:"#f7fdff",d:"#9bd7eb",e:"#153b50",kind:"train"},
+ {id:"lavender",name:"Lavender",a:"#c39aff",b:"#5d4a87",c:"#f3eaff",d:"#8061a7",e:"#171022",kind:"wizard"},
+ {id:"crimson",name:"Crimson",a:"#ff496d",b:"#7a263f",c:"#ffe9ee",d:"#91364d",e:"#1a080d",kind:"castle"},
+ {id:"gold",name:"Gold",a:"#f2c94c",b:"#80663a",c:"#fff5d6",d:"#8d7735",e:"#171307",kind:"clock"},
+ {id:"rose",name:"Rose",a:"#ff8fb7",b:"#75405d",c:"#ffeaf1",d:"#a95677",e:"#241019",kind:"wheel"},
+ {id:"cyber",name:"Cyber",a:"#00d9ff",b:"#155777",c:"#e1f8ff",d:"#16799a",e:"#06131d",kind:"arcade"},
+ {id:"slime",name:"Slime",a:"#c4ff45",b:"#617d2b",c:"#f1ffd9",d:"#6d9230",e:"#111807",kind:"mushroom"},
+ {id:"candy",name:"Candy",a:"#ff9ee8",b:"#9a68b4",c:"#fff0ff",d:"#a76cb8",e:"#21142a",kind:"candy"},
+ {id:"mono",name:"Mono",a:"#ccc",b:"#777",c:"#f2f2f2",d:"#777",e:"#171717",kind:"bridge"},
+ {id:"galaxy",name:"Galaxy",a:"#b59aff",b:"#3e347d",c:"#f2edff",d:"#6553a5",e:"#08051b",kind:"wizard"},
+ {id:"desert",name:"Desert",a:"#f2bd70",b:"#b9774e",c:"#fff0d5",d:"#a77a48",e:"#24170d",kind:"windmill"},
+ {id:"aurora",name:"Aurora",a:"#62f2c2",b:"#286f83",c:"#e4fff7",d:"#398b83",e:"#061b20",kind:"floating"},
+ {id:"retro",name:"Retro",a:"#ffbd59",b:"#9a4f8d",c:"#fff1dc",d:"#c05c91",e:"#17102b",kind:"wheel"},
+ {id:"matrix",name:"Matrix",a:"#39ff72",b:"#0e4928",c:"#d8ffe1",d:"#237a42",e:"#020b05",kind:"arcade"},
+ {id:"espresso",name:"Espresso",a:"#d69a62",b:"#79513c",c:"#f8e8d8",d:"#76513a",e:"#170d09",kind:"clock"},
+ {id:"peach",name:"Peach",a:"#ffad91",b:"#b96f68",c:"#fff0e8",d:"#b96f68",e:"#2a1716",kind:"market"},
+ {id:"royal",name:"Royal",a:"#e0bdff",b:"#55458c",c:"#f2edff",d:"#7259bb",e:"#100b27",kind:"castle"},
+ {id:"storm",name:"Storm",a:"#9bd5ff",b:"#526d86",c:"#e8f1fa",d:"#526d86",e:"#101923",kind:"lighthouse"},
+ {id:"mint",name:"Mint",a:"#8fffd0",b:"#397b69",c:"#e6fff4",d:"#4c9b7d",e:"#09201b",kind:"floating"}
+ ];
+
  const shapes={
  airship:'<path d="M360 205 Q450 115 575 155 Q660 185 620 225 Q520 268 390 230Z" fill="#f5d6a5" stroke="#8b6b75" stroke-width="7"/><path d="M385 205Q500 155 620 188" fill="none" stroke="#fff1cc" stroke-width="8"/><path d="M480 237v48m-55 0h110l-12 28h-86z" fill="#9b6c67" stroke="#513f58" stroke-width="6"/><path d="M455 284v-22m50 22v-22" stroke="#513f58" stroke-width="5"/>',
  mushroom:'<path d="M410 270v-85q0-35 45-35t45 35v85z" fill="#f4d6a8" stroke="#754c6a" stroke-width="7"/><path d="M365 180Q375 85 500 90Q625 85 645 180Q530 220 365 180Z" fill="#e86f82" stroke="#754c6a" stroke-width="8"/><g fill="#ffe9bd"><circle cx="440" cy="142" r="17"/><circle cx="530" cy="120" r="20"/><circle cx="585" cy="160" r="13"/></g>',
@@ -55,7 +86,7 @@
  const get=()=>{try{const v=localStorage.getItem(key);return ids.includes(v)?v:"default"}catch(_){return"default"}};
  const apply=id=>{
   const v=ids.includes(id)?id:"default";document.body.dataset.theme=v;try{localStorage.setItem(key,v)}catch(_){}
-  const w=worlds.find(x=>x.id===v),art=document.querySelector(".theme-atmosphere");
+  const w=worlds.concat(legacyWorlds).find(x=>x.id===v),art=document.querySelector(".theme-atmosphere");
   if(art){art.style.backgroundImage=w?'url("data:image/svg+xml,'+encodeURIComponent(sceneSvg(w))+'")':"none";art.classList.toggle("world-active",!!w)}
   document.querySelectorAll("[data-theme-choice]").forEach(b=>{const on=b.dataset.themeChoice===v;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))});
  };
