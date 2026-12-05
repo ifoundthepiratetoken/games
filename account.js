@@ -1,6 +1,6 @@
 (() => {
   const key = "games-site-display-name";
-  const clean = value => String(value || "").trim().replace(/\\s+/g, " ").slice(0, 32);
+  const clean = value => String(value || "").trim().replace(/\s+/g, " ").slice(0, 32);
   const read = () => { try { return clean(localStorage.getItem(key)); } catch (_) { return ""; } };
   const nameInput = document.getElementById("display-name");
   const form = document.getElementById("display-name-form");
